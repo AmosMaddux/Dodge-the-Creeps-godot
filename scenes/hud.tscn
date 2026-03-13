@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://csjf4ewhm0y5e"]
+
+[ext_resource type="Script" uid="uid://ccm106o1vnehl" path="res://scripts/hud.gd" id="1_oo0fn"]
+[ext_resource type="FontFile" uid="uid://wyhvjov2t3wa" path="res://dodge_the_creeps_2d_assets/dodge_the_creeps_2d_assets/fonts/Xolonium-Regular.ttf" id="2_5ysmq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6fi6k"]
+font = ExtResource("2_5ysmq")
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_uo2fv"]
+font = ExtResource("2_5ysmq")
+font_size = 64
+
+[sub_resource type="InputEventAction" id="InputEventAction_oo0fn"]
+action = &"StartGame"
+
+[sub_resource type="Shortcut" id="Shortcut_5ysmq"]
+events = [SubResource("InputEventAction_oo0fn")]
+
+[node name="HUD" type="CanvasLayer" unique_id=1809825275]
+script = ExtResource("1_oo0fn")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=659661318]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_right = 240.0
+offset_bottom = 78.0
+grow_horizontal = 2
+text = "0"
+label_settings = SubResource("LabelSettings_6fi6k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Message" type="Label" parent="." unique_id=846067858]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -237.0
+offset_top = -120.0
+offset_right = 243.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Dodge the Creeps!"
+label_settings = SubResource("LabelSettings_uo2fv")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="." unique_id=1866476465]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -140.0
+offset_right = 100.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+shortcut = SubResource("Shortcut_5ysmq")
+text = "Start"
+
+[node name="MessageTimer" type="Timer" parent="." unique_id=729988831]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="timeout" from="MessageTimer" to="." method="_on_message_timer_timeout"]
